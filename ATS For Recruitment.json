@@ -1,0 +1,429 @@
+{
+  "name": "ATS For Recruitment",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "unit": "minutes"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1WrZAdU5VeUXGP-yguyiCYNcqeUd4KpJL9imHMuKi3xc",
+          "mode": "list",
+          "cachedResultName": "Job Application",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WrZAdU5VeUXGP-yguyiCYNcqeUd4KpJL9imHMuKi3xc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 858024837,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WrZAdU5VeUXGP-yguyiCYNcqeUd4KpJL9imHMuKi3xc/edit#gid=858024837"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "ced947ea-a4a7-4e69-9635-cc693c0b4af9",
+      "name": "Google Form Response",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -960,
+        112
+      ],
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "g1JI0JAnuKznaKdC",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1WrZAdU5VeUXGP-yguyiCYNcqeUd4KpJL9imHMuKi3xc",
+          "mode": "list",
+          "cachedResultName": "Job Application",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WrZAdU5VeUXGP-yguyiCYNcqeUd4KpJL9imHMuKi3xc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 858024837,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WrZAdU5VeUXGP-yguyiCYNcqeUd4KpJL9imHMuKi3xc/edit#gid=858024837"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Name of Candidate"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name of Candidate",
+              "displayName": "Name of Candidate",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Applied for Position",
+              "displayName": "Applied for Position",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Attach Resume",
+              "displayName": "Attach Resume",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "What products have you promoted?",
+              "displayName": "What products have you promoted?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Why to join us?",
+              "displayName": "Why to join us?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "How you find us?",
+              "displayName": "How you find us?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Experience",
+              "displayName": "Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ab339cd0-a571-45f5-8740-f9814cc72207",
+      "name": "Save to Candidate Database",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -448,
+        -112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "spJ5pTkoASJjICHN",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "saqijani@gmail.com",
+        "subject": "=New Candidate Application:  ",
+        "message": "=Hello HR Team,<br><br>A new candidate has applied through the recruitment form.<br><br><strong>Candidate Details:</strong><br>- Name: {{ $('Save to Candidate Database').item.json['Name of Candidate'] }}<br>- Email {{ $('Save to Candidate Database').item.json['Email Address'] }}:  <br>- Position Applied: {{ $('Save to Candidate Database').item.json['Applied for Position'] }} <br>- CV Link:  {{ $('Save to Candidate Database').item.json['Attach Resume'] }} <br>- Application Date: {{ $('Save to Candidate Database').item.json.Timestamp }}<br><br><strong>AI Analysis Summary:</strong><br>{{ $json.output }}<br><br>Please review the application at your earliest convenience.<br><br>Best regards,<br>Recruitment System\n",
+        "options": {}
+      },
+      "id": "9696d4ad-f032-4892-bc55-346a54b3ab65",
+      "name": "Send HR Notification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        448,
+        80
+      ],
+      "webhookId": "fac51c0f-156a-4e4c-b18b-452ecffc6c1a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Solo6iEWNf0JefA",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7179bbfc-2b7d-47f0-b84f-ab476f4c1d8d",
+              "leftValue": "= {{ $json.Experience }}",
+              "rightValue": "3-4 years",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -736,
+        -96
+      ],
+      "id": "8c14f1e0-334c-474e-8911-35a3f60ce5c5",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "848ff4d5-449c-47f1-a81a-92890463d0aa",
+              "name": "Name of Candidate",
+              "value": "= {{ $json['Name of Candidate'] }}",
+              "type": "string"
+            },
+            {
+              "id": "9d1f0bbe-11f7-4969-8ae5-b8f35452be81",
+              "name": "Applied for Position",
+              "value": "={{ $json['Applied for Position'] }}",
+              "type": "string"
+            },
+            {
+              "id": "16f06d74-233d-4a8b-9723-bc2995aac2d5",
+              "name": "Location",
+              "value": "={{ $json.Location }}",
+              "type": "string"
+            },
+            {
+              "id": "bc4b1b82-08e6-4561-889d-4efa7bfd1247",
+              "name": "Experience",
+              "value": "={{ $json.Experience }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -208,
+        96
+      ],
+      "id": "c9c69b43-4a6c-4893-8041-adf973061dd4",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an AI-powered HR assistant. Review the candidate data provided below and generate a short, professional summary for HR review.\n\nYour output should be in natural English, written as if briefing a hiring manager. For each candidate, write 1–2 paragraphs covering:\n\n- Candidate’s name, contact info, and location\n- Position applied for and relevant experience\n- Any concerns or missing info (e.g., missing CV link, duplicate entry)\n\nAvoid bullet points, markdown, or JSON formatting. Use a narrative tone that feels human and insightful.\n\nCandidate Data:\n- Name:{{ $json['Name of Candidate'] }} \n- Location: {{ $json[\"Location\"] }}\n- Experience: {{ $json[\"Experience\"] }}\n- Position Applied For:{{ $json['Applied for Position'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        96,
+        -144
+      ],
+      "id": "d34664b3-e200-4ccd-96a8-c53ef96c26bd",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        0,
+        176
+      ],
+      "id": "6e3cb616-00d1-4b50-8f26-c128902d2f02",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PaplF81NU9Q45KTH",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "CV rejection",
+        "message": "Sorry, the Company needs 3-4 years of experience. Candidates only.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -544,
+        272
+      ],
+      "id": "db069f26-19f2-4040-a38e-a8fecbf407df",
+      "name": "Send a message",
+      "webhookId": "6612f40a-6aa7-4506-b255-12be54abc2de",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5Solo6iEWNf0JefA",
+          "name": "Gmail account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Form Response": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Candidate Database": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Save to Candidate Database",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send HR Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "93db6275-2ef1-4893-8fad-9e1163fa8d47",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "265937313661731916a1f2ae4bd5b4a8d90e142b85aa52edb7af491840e81915"
+  },
+  "id": "70rejxYkxKaKmhOg",
+  "tags": []
+}
